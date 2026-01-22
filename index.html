@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Attendance Tracker</h1>
+
+    <form action="/add_student" method="POST">
+        <h2>Add Student</h2>
+        <input type="text" name="name" placeholder="Enter student name" required>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <form action="/mark_attendance" method="POST">
+        <h2>Mark Attendance</h2>
+        <select name="student_id" required>
+            <option value="" disabled selected>Select student</option>
+            {% for student in students %}
+            <option value="{{ student[0] }}">{{ student[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="status" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <button type="submit">Submit Attendance</button>
+    </form>
+
+    <h2>Attendance Records</h2>
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        {% for record in attendance %}
+        <tr>
+            <td>{{ record.student }}</td>
+            <td>{{ record.date }}</td>
+            <td>{{ record.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>
